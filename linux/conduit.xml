@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<screensaver name="conduit" _label="Conduit">
+  <command arg="-root"/>
+  <select id="rules">
+    <option id="nt4" _label="NT 4.0 rules"/>
+    <option id="classic" _label="Classic (NT 3.51) rules" arg-set="-classic"/>
+  </select>
+  <select id="joints">
+    <option id="mixed" _label="Mixed joints"/>
+    <option id="elbow" _label="Elbow joints" arg-set="-joints elbow"/>
+    <option id="ball" _label="Ball joints" arg-set="-joints ball"/>
+    <option id="cycle" _label="Cycle joints" arg-set="-joints cycle"/>
+  </select>
+  <boolean id="single" _label="One pipe at a time" arg-set="-single"/>
+  <boolean id="metal" _label="Metal finish" arg-set="-metal"/>
+  <number id="speed" type="slider" arg="-speed %" _label="Speed" _low-label="Slow" _high-label="Fast"
+          low="4" high="96" default="24"/>
+  <_description>
+Pipes grow through a 3-D grid, turning at elbows and ball joints, until the screen fills, then fade
+and start again. Conduit is an original homage to the 1994 Windows NT OpenGL "3D Pipes" screensaver,
+built from a written behaviour specification. Once in a long while a joint is something else.
+
+MIT licence. Part of Retrology.
+  </_description>
+</screensaver>

@@ -1,0 +1,9 @@
+# wlink directives for the standalone PM launcher.
+system os2v2_pm
+name conduit.exe
+option description 'Conduit pipes (OS/2 PM test launcher, MIT)'
+option stack=256k
+option map=conduit.map
+option quiet
+file conduit_pm.obj, cdview.obj, engine_e.obj, geometry_e.obj, scene_e.obj, render_gl11_e.obj
+library opengl.lib

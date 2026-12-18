@@ -1,0 +1,33 @@
+# Build the web version (clang -> wasm32, no Emscripten) and publish it to GitHub Pages.
+name: pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y clang-18 lld-18
+      - run: PATH=/usr/lib/llvm-18/bin:$PATH CLANG=clang web/build.sh
+      - run: mkdir site && cp web/index.html web/conduit.js web/conduit.wasm site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

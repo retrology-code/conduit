@@ -1,0 +1,11 @@
+# wlink directives for the DSSaver module (the OpenWatcom equivalent of a LINK386 .def).
+# The eight SSModule_* entry points are exported by name through __declspec(dllexport)
+# in ssconduit.c (SSModule.h), so no EXPORT lines are needed here.
+system os2v2_dll initinstance terminstance
+name CondSS.dll
+option description 'Conduit pipes screen saver module for Doodle Screen Saver (MIT)'
+option manyautodata
+option map=CondSS.map
+option quiet
+file ssconduit.obj, cdview_d.obj, engine.obj, geometry.obj, scene.obj, render_gl11.obj
+library opengl.lib

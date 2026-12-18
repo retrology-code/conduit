@@ -1,0 +1,39 @@
+/* Conduit settings dialog (OpenWatcom wrc -bt=os2). Dialog units, origin bottom left.
+ * No font is set: the dialog uses the system default, so it follows the user's locale/DBCS
+ * setup (DSSaver 2.5 dropped its hard-coded fonts for the same reason). MIT licence. */
+#include <os2.h>
+#include "cdconfig.h"
+
+DLGTEMPLATE DLG_CONFIG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG "Conduit settings", DLG_CONFIG, 0, 0, 232, 178, WS_VISIBLE,
+           FCF_TITLEBAR | FCF_SYSMENU | FCF_DLGBORDER
+    BEGIN
+        GROUPBOX        "Rules", -1, 6, 128, 108, 44, WS_GROUP
+        AUTORADIOBUTTON "NT 4.0", RB_NT4, 12, 148, 98, 10, WS_GROUP | WS_TABSTOP
+        AUTORADIOBUTTON "Classic (NT 3.51)", RB_CLASSIC, 12, 136, 98, 10
+
+        GROUPBOX        "Pipes", GB_PIPES, 6, 84, 108, 40, WS_GROUP
+        AUTORADIOBUTTON "Single", RB_SINGLE, 12, 102, 98, 10, WS_GROUP | WS_TABSTOP
+        AUTORADIOBUTTON "Multiple", RB_MULTIPLE, 12, 90, 98, 10
+
+        GROUPBOX        "Speed", -1, 6, 40, 108, 40, WS_GROUP
+        LTEXT           "Steps/second (4-96)", -1, 12, 58, 98, 8
+        CONTROL         "", SPB_SPEED, 12, 44, 44, 12, WC_SPINBUTTON,
+                        SPBS_MASTER | SPBS_NUMERICONLY | SPBS_JUSTRIGHT | SPBS_FASTSPIN |
+                        WS_VISIBLE | WS_GROUP | WS_TABSTOP
+
+        GROUPBOX        "Joints", -1, 120, 104, 106, 68, WS_GROUP
+        AUTORADIOBUTTON "Elbow", RB_ELBOW, 126, 148, 96, 10, WS_GROUP | WS_TABSTOP
+        AUTORADIOBUTTON "Ball", RB_BALL, 126, 136, 96, 10
+        AUTORADIOBUTTON "Mixed", RB_MIXED, 126, 124, 96, 10
+        AUTORADIOBUTTON "Cycle", RB_CYCLE, 126, 112, 96, 10
+
+        GROUPBOX        "Finish", -1, 120, 56, 106, 44, WS_GROUP
+        AUTORADIOBUTTON "Enamel", RB_ENAMEL, 126, 76, 96, 10, WS_GROUP | WS_TABSTOP
+        AUTORADIOBUTTON "Metal", RB_METAL, 126, 64, 96, 10
+
+        DEFPUSHBUTTON   "OK", DID_OK, 6, 8, 50, 14, WS_GROUP | WS_TABSTOP
+        PUSHBUTTON      "Cancel", DID_CANCEL, 62, 8, 50, 14
+    END
+END

@@ -1,0 +1,10 @@
+work/
+.build/
+*.app
+.DS_Store
+linux/conduit
+linux/test_core
+*.ppm
+Conduit.app/
+Conduit.saver/
+web/conduit.wasm
